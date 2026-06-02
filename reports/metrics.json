@@ -1,0 +1,127 @@
+{
+  "data": {
+    "n_series": 600,
+    "n_days": 730,
+    "n_feature_rows": 421200,
+    "is_synthetic": true
+  },
+  "best_cv_rmse": 5.072330034843632,
+  "sarima_28d_total_units": 187691.33977735866,
+  "metrics": {
+    "LightGBM": {
+      "MAE": 3.764006657655916,
+      "RMSE": 6.081752291762993,
+      "sMAPE": 66.72250363790668,
+      "R2": 0.7547078875240668,
+      "RMSSE_vs_naive": 0.6299413375243478
+    },
+    "XGBoost": {
+      "MAE": 3.8370593918407603,
+      "RMSE": 6.368091409898875,
+      "sMAPE": 66.87706284481617,
+      "R2": 0.7310666225410732,
+      "RMSSE_vs_naive": 0.6596000342963879
+    },
+    "CatBoost": {
+      "MAE": 3.7529648762959162,
+      "RMSE": 6.021201380809014,
+      "sMAPE": 66.22433107138401,
+      "R2": 0.7595679089134818,
+      "RMSSE_vs_naive": 0.6236695395285089
+    },
+    "Ensemble": {
+      "MAE": 3.751073754527264,
+      "RMSE": 6.064899655866402,
+      "sMAPE": 66.41178909724952,
+      "R2": 0.7560654210183574,
+      "RMSSE_vs_naive": 0.6281957596895043
+    },
+    "SeasonalNaive": {
+      "MAE": 5.824940476190476,
+      "RMSE": 9.654474043034092,
+      "sMAPE": 78.17245980146275,
+      "R2": 0.38186495432814926
+    }
+  },
+  "business_impact": {
+    "pct_reduction": 33.900264103287235,
+    "test_window_saving": 44411.6283298591,
+    "n_test_days": 28,
+    "annualized_saving_demo": 578937.2978713776,
+    "annualized_saving_chain": 28946864.893568877,
+    "baseline_total_cost": 131006.73255684931,
+    "ml_total_cost": 86595.10422699021,
+    "assumptions": {
+      "gross_margin_rate": 0.3,
+      "annual_holding_rate": 0.25,
+      "stockout_goodwill_multiplier": 1.5,
+      "chain_store_count": 500
+    }
+  },
+  "shap_importance_top15": [
+    {
+      "feature": "roll_mean_28",
+      "mean_abs_shap": 0.5855730001254572
+    },
+    {
+      "feature": "dow_cos",
+      "mean_abs_shap": 0.19761967370431383
+    },
+    {
+      "feature": "roll_mean_7",
+      "mean_abs_shap": 0.1518515700037988
+    },
+    {
+      "feature": "is_event",
+      "mean_abs_shap": 0.11195934464531013
+    },
+    {
+      "feature": "lag_28",
+      "mean_abs_shap": 0.08214806910058574
+    },
+    {
+      "feature": "dayofweek",
+      "mean_abs_shap": 0.06769210093934808
+    },
+    {
+      "feature": "lag_7",
+      "mean_abs_shap": 0.05743505667513143
+    },
+    {
+      "feature": "roll_mean_14",
+      "mean_abs_shap": 0.04931915883866439
+    },
+    {
+      "feature": "lag_14",
+      "mean_abs_shap": 0.04678718095190051
+    },
+    {
+      "feature": "week",
+      "mean_abs_shap": 0.039983700725523756
+    },
+    {
+      "feature": "roll_std_28",
+      "mean_abs_shap": 0.0354634691325072
+    },
+    {
+      "feature": "roll_std_14",
+      "mean_abs_shap": 0.030765112765734414
+    },
+    {
+      "feature": "roll_std_7",
+      "mean_abs_shap": 0.022626491971903463
+    },
+    {
+      "feature": "item_id_code",
+      "mean_abs_shap": 0.018152739502177093
+    },
+    {
+      "feature": "price_rel_to_median",
+      "mean_abs_shap": 0.014395584498042967
+    }
+  ],
+  "figures": {
+    "shap": "/home/claude/enterprise-retail-demand-forecasting/reports/figures/shap_global_importance.png",
+    "forecast": "/home/claude/enterprise-retail-demand-forecasting/reports/figures/forecast_total_demand.png"
+  }
+}
